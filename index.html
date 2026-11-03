@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Profile Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen">
+  <main class="max-w-3xl mx-auto px-4 pt-10 pb-16">
+    <h1 class="text-3xl font-bold mb-1">GitHub Profile Finder</h1>
+    <p class="text-gray-400 mb-5">Search any GitHub user to see their profile and latest repositories.</p>
+
+    <form id="search-form" class="flex gap-2">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Enter a GitHub username..."
+        autocomplete="off"
+        required
+        class="flex-1 px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500"
+      />
+      <button
+        type="submit"
+        class="px-6 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium transition"
+      >
+        Search
+      </button>
+    </form>
+
+    <p class="mt-3 text-sm text-gray-400 flex flex-wrap items-center gap-2">
+      Try:
+      <button type="button" class="chip px-3 py-0.5 rounded-full border border-gray-700 text-blue-400 hover:bg-gray-900 transition">torvalds</button>
+      <button type="button" class="chip px-3 py-0.5 rounded-full border border-gray-700 text-blue-400 hover:bg-gray-900 transition">gaearon</button>
+      <button type="button" class="chip px-3 py-0.5 rounded-full border border-gray-700 text-blue-400 hover:bg-gray-900 transition">sindresorhus</button>
+    </p>
+
+    <p id="status" class="mt-5 text-gray-400" hidden></p>
+
+    <section id="profile" class="mt-6" hidden></section>
+
+    <section id="repos-section" hidden>
+      <h2 class="text-xl font-semibold mt-8 mb-3">Latest repositories</h2>
+      <div id="repos" class="grid gap-3 sm:grid-cols-2"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
